@@ -1,3 +1,13 @@
+## [2.7.1] - 2026-12-06
+
+### Changed
+- **OpenResty 1.31.1.1 → 1.31.9.1.** The `bookworm-fat` base picks up every
+  security fix published through 1.31.9.x, including the HTTP/2
+  memory-corruption fix (CVE-2026-123007).
+- **Node.js 22 → 24.** The Dockerfile installs from the NodeSource `node_24.x`
+  repo, `ops/install.sh` sets `NODE_MAJOR=24`, and `engines.node` is now
+  `>=24`; `DEPLOYMENT.md` and `docs/installation.md` updated.
+
 ## [2.7.0] - 2026-09-17
 
 ### Added
