@@ -29,7 +29,7 @@
 # --build-arg GIT_COMMIT=$(git -C proxy rev-parse --short HEAD), computed on
 # the host where the submodule resolves correctly.
 ARG GIT_COMMIT=""
-FROM openresty/openresty:1.31.1.1-2-bookworm-fat AS gitinfo
+FROM openresty/openresty:1.31.9.1-2-bookworm-fat AS gitinfo
 ARG GIT_COMMIT
 WORKDIR /repo
 COPY .git ./.git
@@ -40,7 +40,7 @@ RUN if [ -n "$GIT_COMMIT" ]; then \
         && git rev-parse --short HEAD > /commit.txt; } 2>/dev/null || echo unknown > /commit.txt; \
     fi
 
-FROM openresty/openresty:1.31.1.1-2-bookworm-fat
+FROM openresty/openresty:1.31.9.1-2-bookworm-fat
 
 # ── Tooling needed before adding apt repos ──────────────────────────────────
 # The -fat base image lacks gnupg, which the NodeSource keyring setup needs.
@@ -48,13 +48,13 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends curl gnupg ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-# ── Node.js 22.x (NodeSource) ────────────────────────────────────────────────
+# ── Node.js 24.x (NodeSource) ────────────────────────────────────────────────
 # The management app + its native deps (bcrypt) need Node. Matches
-# ops/install.sh NODE_MAJOR=22.
+# ops/install.sh NODE_MAJOR=24.
 RUN install -d -m 0755 /etc/apt/keyrings \
     && curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
         | gpg --dearmor --yes -o /etc/apt/keyrings/nodesource.gpg \
-    && echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_22.x nodistro main" \
+    && echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_24.x nodistro main" \
         > /etc/apt/sources.list.d/nodesource.list
 
 # ── System packages ──────────────────────────────────────────────────────────
@@ -64,7 +64,7 @@ RUN install -d -m 0755 /etc/apt/keyrings \
 #                                       + targetinfo.lua all reach 127.0.0.1:6379)
 #   dumb-init                         : PID 1 zombie reaping + signal forwarding
 #   openssl lsb-release wget           : tooling
-#   nodejs                            : Node 22.x runtime
+#   nodejs                            : Node 24.x runtime
 # luarocks ships in the -fat base image (configured for OpenResty's luajit).
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
