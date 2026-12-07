@@ -30,7 +30,7 @@ export DEBIAN_FRONTEND=noninteractive
 REPO_URL="${REPO_URL:-https://github.com/theta42/proxy.git}"
 REPO_DIR="${REPO_DIR:-/opt/theta42/proxy}"
 BRANCH="${BRANCH:-master}"
-NODE_MAJOR=22
+NODE_MAJOR=24
 SECRETS_FILE="${SECRETS_FILE:-/etc/proxy/secrets.js}"
 
 if [ "$(id -u)" -ne 0 ]; then

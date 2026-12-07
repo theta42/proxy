@@ -226,7 +226,7 @@ docker compose logs --tail=200 --since=10m proxy    # recent context
 
 ## Method 2: Bare metal (Debian/Ubuntu)
 
-`ops/install.sh` is an idempotent installer: it installs Node.js 22.x, OpenResty
+`ops/install.sh` is an idempotent installer: it installs Node.js 24.x, OpenResty
 (from openresty.org), Lua modules (luarocks), Redis, force-syncs the repo to
 `/opt/theta42/proxy`, symlinks the OpenResty + systemd config from the repo, and
 starts `proxy.service`. Re-run it to update — it prints the version you're
