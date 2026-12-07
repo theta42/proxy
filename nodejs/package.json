@@ -28,7 +28,7 @@
     "@simpleworkjs/ldap": "^1.0.0",
     "@simpleworkjs/oidc-client": "^1.1.1",
     "acme-client": "^5.4.0",
-    "axios": "^1.13.5",
+    "axios": "^1.22.0",
     "bcrypt": "^6.0.0",
     "bootstrap": "^5.3.8",
     "compression": "^1.8.1",
